@@ -32,7 +32,7 @@ use crate::{
 #[cfg(feature = "wayland_frontend")]
 use super::utils::Buffer;
 use super::{
-    PresentationMode, Renderer,
+    Color32F, PresentationMode, Renderer,
     utils::{CommitCounter, DamageSet, OpaqueRegions},
 };
 
@@ -253,6 +253,8 @@ pub enum UnderlyingStorage<'a> {
     Wayland(&'a Buffer),
     /// A memory backed buffer
     Memory(&'a memory::MemoryBuffer),
+    /// A solid color fill
+    SolidColor(Color32F),
 }
 
 /// Defines the (optional) reason why a [`Element`] was selected for
